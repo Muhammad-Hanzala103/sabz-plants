@@ -193,7 +193,7 @@ Then open the address that is printed, usually <http://localhost:5173>. There is
 |---|---|
 | Tests | 24 automated tests: every requirement of the exercise, then search, stock limit, drawer, undo, order, plant finder and saved cart |
 | Reference result | Money Plant twice and Snake Plant once gives `Cart: 3 items` and `Total: Rs 2900` |
-| Layout | Measured at 14 widths from 320 to 1920 pixels in Microsoft Edge: no sideways scrolling, one column below 600 |
+| Layout | Measured at 14 widths from 320 to 1920 pixels in Microsoft Edge: no sideways scrolling, one column below 600. Browser text up to 200 % stays readable and complete |
 | Accessibility | Usable with the keyboard alone, visible focus, buttons that name their product, spoken cart changes, text contrast of at least 5.4 to 1 in the pairs that were calculated, no motion for visitors who ask for less |
 | Privacy | No accounts, no tracking. Only the cart is stored, in the visitor's own browser. The photos are loaded from Unsplash's servers |
 

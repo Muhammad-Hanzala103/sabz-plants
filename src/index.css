@@ -457,6 +457,7 @@ ul {
 
 .card-photo {
   position: relative;
+  align-self: start;
   overflow: hidden;
   background: var(--wall);
   border-radius: var(--radius);
@@ -475,7 +476,7 @@ ul {
 .card-badge {
   position: absolute;
   top: 16px;
-  left: 16px;
+  right: 16px;
   padding: 6px 14px;
   font-weight: 600;
   color: white;
@@ -506,7 +507,7 @@ ul {
 .stock {
   position: absolute;
   top: 16px;
-  right: 16px;
+  left: 16px;
   padding: 6px 14px;
   font-weight: 600;
   background: white;
@@ -523,6 +524,7 @@ ul {
 
 .details {
   display: grid;
+  align-content: start;
   gap: 6px;
   max-width: 52ch;
   color: var(--muted);
@@ -1074,11 +1076,11 @@ body:has(.drawer[open]) {
   }
 
   .stock {
-    right: 10px;
+    left: 10px;
   }
 
   .card-badge {
-    left: 10px;
+    right: 10px;
   }
 
   .finder {
@@ -1247,12 +1249,12 @@ body:has(.drawer[open]) {
   }
 
   .hero-copy {
-    gap: 12px;
-    padding-block: 14px;
+    gap: 10px;
+    padding-block: 8px;
   }
 
   .hero h2 {
-    font-size: 2.1rem;
+    font-size: 1.8rem;
   }
 }
 
