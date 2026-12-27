@@ -24,7 +24,7 @@ const LIGHTS = [
 // PlantFinder: suggests plants for the light the visitor has at home.
 function PlantFinder({ products, onAdd }) {
   const [light, setLight] = useState('bright')
-  const { tip } = LIGHTS.find(({ key }) => key === light)
+  const { label: chosen, tip } = LIGHTS.find(({ key }) => key === light)
   const matches = products.filter((product) => product.care?.light.includes(light))
 
   return (
@@ -46,6 +46,10 @@ function PlantFinder({ products, onAdd }) {
           ))}
         </div>
       </div>
+
+      <p className="hidden-text" aria-live="polite">
+        {chosen}: {matches.length} plants suit this light
+      </p>
 
       {/* The key restarts the entrance animation when the answer changes. */}
       <ul className="finder-results" key={light} aria-label="Plants that suit this light">

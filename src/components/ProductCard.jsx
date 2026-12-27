@@ -26,13 +26,6 @@ function ProductCard({ name, price, image, stock, description, care, inCart, onA
           <p className="price">Rs {price}</p>
         </div>
 
-        {showDetails && (
-          <div className="details">
-            <p>{description}</p>
-            {care && <p>Water: {care.water.toLowerCase()}</p>}
-          </div>
-        )}
-
         {/* The hidden name tells screen reader users which product a button belongs to. */}
         <div className="card-buttons">
           {stock > 0 && (
@@ -56,6 +49,13 @@ function ProductCard({ name, price, image, stock, description, care, inCart, onA
             <span className="hidden-text">{name}</span>
           </button>
         </div>
+
+        {showDetails && (
+          <div className="details">
+            <p>{description}</p>
+            {care && <p>Water: {care.water.toLowerCase()}</p>}
+          </div>
+        )}
       </div>
     </article>
   )

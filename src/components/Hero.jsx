@@ -1,12 +1,18 @@
+import { useState } from 'react'
+
 // Hero: the large opening scene with a button that leads to the products.
 function Hero() {
+  // Photo and shadow appear together, once the photo has arrived.
+  const [loaded, setLoaded] = useState(false)
+
   return (
     <section className="hero">
-      <div className="hero-photo">
+      <div className={loaded ? 'hero-photo loaded' : 'hero-photo'}>
         <img
           src="https://images.unsplash.com/photo-1736943991451-e1ab283645f8?auto=format&w=1600&q=80"
           alt="Eight green plants in cream pots, arranged on steps"
           fetchPriority="high"
+          onLoad={() => setLoaded(true)}
         />
       </div>
       <div className="hero-copy">

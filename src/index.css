@@ -280,6 +280,12 @@ ul {
   max-width: 58%;
   height: 100%;
   aspect-ratio: 1.03;
+  opacity: 0;
+}
+
+/* Hero.jsx adds this class when the photo has arrived. */
+.hero-photo.loaded {
+  opacity: 1;
   animation: settle 1.4s var(--ease);
 }
 
@@ -287,7 +293,7 @@ ul {
   position: relative;
   height: 100%;
   object-position: 50% 88%;
-  mask-image: linear-gradient(to right, transparent, black 11%);
+  mask-image: linear-gradient(to right, transparent, black 11%, black 94%, transparent);
 }
 
 /* The plants throw a shadow to the left. It goes on where the photo ends. */
@@ -296,23 +302,12 @@ ul {
   inset: 0 89% 0 -34%;
   content: '';
   background: linear-gradient(
-    rgb(50 30 15 / 0%) 15%,
-    rgb(50 30 15 / 8%) 32%,
+    transparent 20%,
     rgb(50 30 15 / 14%) 44%,
-    rgb(50 30 15 / 32%) 56%,
-    rgb(50 30 15 / 40%) 65%,
-    rgb(50 30 15 / 52%) 80%,
-    rgb(50 30 15 / 12%) 87%,
-    rgb(50 30 15 / 5%) 100%
+    rgb(50 30 15 / 50%) 80%,
+    rgb(50 30 15 / 8%) 88%
   );
-  mask-image: linear-gradient(
-    to left,
-    black 20%,
-    rgb(0 0 0 / 55%) 40%,
-    rgb(0 0 0 / 20%) 65%,
-    rgb(0 0 0 / 5%) 85%,
-    transparent
-  );
+  mask-image: linear-gradient(to left, black 20%, rgb(0 0 0 / 30%) 55%, transparent);
 }
 
 .hero-copy {
@@ -352,12 +347,6 @@ ul {
     opacity: 0;
     transform: scale(1.04);
     transform-origin: 50% 100%;
-  }
-}
-
-@media (min-width: 1560px) {
-  .hero-photo img {
-    mask-image: linear-gradient(to right, transparent, black 11%, black 90%, transparent);
   }
 }
 
@@ -449,26 +438,21 @@ ul {
 
 .card {
   --photo-shape: 4 / 5;
+  --text-rows: none;
 
   display: grid;
   grid-column: span 2;
   align-content: start;
-  gap: 18px clamp(24px, 5vw, 72px);
+  gap: 18px;
   animation: rise 0.5s var(--ease);
 }
 
+/* Where the text stands beside the photo, --text-rows divides the free height
+   above and below the buttons, so the buttons stay in place when the details open. */
 .card-text {
   display: grid;
+  grid-template-rows: var(--text-rows);
   gap: 12px;
-}
-
-@media (min-width: 1000px) {
-  .left-over-2 .card:nth-child(-n + 2),
-  .left-over-1 .card:nth-child(-n + 4) {
-    --photo-shape: 7 / 8;
-
-    grid-column: span 3;
-  }
 }
 
 .card-photo {
@@ -501,6 +485,7 @@ ul {
 }
 
 .card-title {
+  align-self: end;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -954,14 +939,69 @@ body:has(.drawer[open]) {
   }
 }
 
-/* Header and cart need two rows. The header row scrolls away, the cart row stays.
-   The widths for the bar are in em, so larger browser text also gets the roomier bar. */
+/* Smaller screens
+   The product grid changes at 1000 and 600 pixels.
+   Everything else changes at widths in em, so visitors with larger browser text
+   get the roomier layout earlier. At normal text size 1em is 16 pixels. */
+
+/* Grid from 1000 pixels: rows of three, and no gaps when cards are left over */
+@media (min-width: 1000px) {
+  .left-over-2 .card:nth-child(-n + 2),
+  .left-over-1 .card:nth-child(-n + 4) {
+    --photo-shape: 7 / 8;
+
+    grid-column: span 3;
+  }
+
+  .grid .card:only-child {
+    --photo-shape: 1 / 1;
+    --text-rows: 1fr auto 1fr;
+
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(24px, 5vw, 72px);
+  }
+}
+
+/* Grid on tablets: two in a row. With an odd number the first card takes a full row. */
+@media (min-width: 600px) and (max-width: 999.98px) {
+  .card {
+    grid-column: span 3;
+  }
+
+  .card:first-child:nth-last-child(odd) {
+    --text-rows: 2fr auto 5fr;
+
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+  }
+
+  .card:first-child:nth-last-child(odd) h3 {
+    font-size: 2.1rem;
+  }
+}
+
+/* Grid under 600 pixels: one column */
+@media (max-width: 599.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .card {
+    grid-column: auto;
+  }
+}
+
+/* Under 1100 pixels: tablets and small windows */
 @media (max-width: 68.74em) {
   :root {
     --bar: 3.75rem;
     --header-row: 3.125rem;
   }
 
+  /* Header and cart need two rows. The header row scrolls away, the cart row stays. */
   .topbar {
     top: calc(-1 * var(--header-row));
     flex-direction: column;
@@ -985,49 +1025,28 @@ body:has(.drawer[open]) {
     padding-block: 6px;
   }
 
+  .cart-numbers {
+    flex: 1;
+    flex-wrap: wrap;
+    line-height: 1.35;
+  }
+
   .hero {
     min-height: max(60vw, min(100svh - var(--bar) - var(--header-row), 72vw));
-  }
-}
-
-@media (max-width: 62.49em) {
-  .finder {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero h2 + p {
     font-size: 1.05rem;
   }
-}
 
-/* Tablet: two in a row. With an odd number the first card takes a full row, text beside photo */
-@media (min-width: 600px) and (max-width: 999.98px) {
-  .card {
-    grid-column: span 3;
-  }
-
-  .card:first-child:nth-last-child(odd) {
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    /* The same as in the grid, so the edges stand in line with the cards below. */
-    column-gap: 24px;
-  }
-
-  .card:first-child:nth-last-child(odd) h3 {
-    font-size: 2.1rem;
-  }
-}
-
-/* The filters stand above search and sorting */
-@media (max-width: 899.98px) {
+  /* The categories stand above search and sorting, */
   .toolbar {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
-  /* One row that can be pushed sideways, up to the edge of the screen */
+  /* in one row that can be pushed sideways, up to the edge of the screen. */
   .chips {
     flex-wrap: nowrap;
     grid-column: 1 / -1;
@@ -1046,41 +1065,31 @@ body:has(.drawer[open]) {
     width: 100%;
     min-width: 0;
   }
+
+  .stock,
+  .card-badge {
+    top: 10px;
+    padding: 4px 10px;
+    font-size: 0.9rem;
+  }
+
+  .stock {
+    right: 10px;
+  }
+
+  .card-badge {
+    left: 10px;
+  }
+
+  .finder {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-/* The numbers of the cart stand below each other */
-@media (max-width: 44.99em) {
+/* Under 600 pixels: phones */
+@media (max-width: 37.49em) {
   :root {
     --bar: 4.875rem;
-  }
-
-  .cart-numbers {
-    display: block;
-    font-size: 0.95rem;
-    line-height: 1.35;
-  }
-}
-
-/* A single result: photo and text side by side */
-@media (min-width: 600px) {
-  .grid .card:only-child {
-    --photo-shape: 1 / 1;
-
-    grid-column: 1 / -1;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-}
-
-/* Narrower than 600 pixels: one column */
-@media (max-width: 599.98px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 44px;
-  }
-
-  .card {
-    grid-column: auto;
   }
 
   .header h1 {
@@ -1089,6 +1098,10 @@ body:has(.drawer[open]) {
 
   .cart {
     gap: 10px;
+  }
+
+  .cart-numbers {
+    font-size: 0.9rem;
   }
 
   .cart-actions {
@@ -1159,10 +1172,7 @@ body:has(.drawer[open]) {
   .undo .button {
     padding-inline: 12px;
   }
-}
 
-/* Opening scene: photo below the text. 37.49em is 600 pixels at the normal text size. */
-@media (max-width: 37.49em) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -1200,20 +1210,12 @@ body:has(.drawer[open]) {
   }
 }
 
-/* Narrow phones: more room for the lines in the drawer */
-@media (max-width: 399.98px) {
+/* Under 389 pixels: small phones */
+@media (max-width: 24.3em) {
   .drawer {
     --side: 18px;
   }
 
-  .line {
-    grid-template-columns: 72px 1fr auto;
-    gap: 12px;
-  }
-}
-
-/* Small phones: a more compact bar */
-@media (max-width: 24.3em) {
   .line {
     grid-template-columns: 60px 1fr auto;
     gap: 10px;
@@ -1235,6 +1237,22 @@ body:has(.drawer[open]) {
 
   .cart-actions .button {
     padding: 9px 8px;
+  }
+}
+
+/* Phones held sideways: the first button fits on the first screen */
+@media (max-height: 480px) and (min-width: 37.5em) {
+  .hero {
+    min-height: calc(100svh - var(--bar) - var(--header-row, 0px));
+  }
+
+  .hero-copy {
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  .hero h2 {
+    font-size: 2.1rem;
   }
 }
 
