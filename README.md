@@ -4,6 +4,8 @@
 
 ![React 19](https://img.shields.io/badge/React-19-14213d) ![Vite 6](https://img.shields.io/badge/Vite-6-fca311) ![Version 2.0.0](https://img.shields.io/badge/version-2.0.0-14213d)
 
+[![Download Sabz-Plants.zip](https://img.shields.io/badge/Download-Sabz--Plants.zip-fca311?style=for-the-badge)](https://github.com/Muhammad-Hanzala103/sabz-plants/releases/latest/download/Sabz-Plants.zip)
+
 ![The opening of the shop](docs/screenshot.png)
 
 ## Contents
@@ -11,6 +13,7 @@
 - [Overview](#overview)
 - [Features](#features)
 - [Architecture](#architecture)
+- [Download and open](#download-and-open)
 - [Getting started](#getting-started)
 - [Changing the products](#changing-the-products)
 - [Quality](#quality)
@@ -95,7 +98,19 @@ src/
 
 The cart is an object with a quantity for each product id, such as `{ 1: 2, 2: 1 }`. Count and total are calculated from it and never stored. It is saved in the browser under the key `sabz-plants-cart`.
 
+## Download and open
+
+No installation is needed, only a current browser and an internet connection for the photos.
+
+1. Download [Sabz-Plants.zip](https://github.com/Muhammad-Hanzala103/sabz-plants/releases/latest/download/Sabz-Plants.zip).
+2. Unpack it (Windows: right-click, **Extract All**).
+3. Open `index.html` in the folder `Sabz-Plants` with a double-click.
+
+To update, replace the folder with the one from the newest release.
+
 ## Getting started
+
+This part is for working on the code.
 
 You need [Node.js](https://nodejs.org/) 20 or newer and an internet connection for the product photos.
 
