@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import ProductCard from './ProductCard'
 
 const SORTS = {
@@ -9,25 +9,31 @@ const SORTS = {
 }
 
 // ProductList: searches, filters and sorts the products and shows one card for each.
-function ProductList({ products, cart, onAdd }) {
+function ProductList({ products, onAdd }) {
+  const searchField = useRef(null)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [sort, setSort] = useState('featured')
 
-  const categories = ['All', ...new Set(products.map((product) => product.category))]
+  const categories = ['All', ...new Set(products.map((product) => product.category).filter(Boolean))]
 
   const visible = products
     .filter((product) => category === 'All' || product.category === category)
-    .filter((product) => product.name.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter(({ name, category, description }) =>
+      `${name} ${category} ${description}`.toLowerCase().includes(search.trim().toLowerCase()),
+    )
     .sort(SORTS[sort].compare)
 
   function resetFilters() {
     setSearch('')
     setCategory('All')
+    searchField.current.focus()
   }
 
   return (
-    <section className="products" id="products" aria-label="Products">
+    <section className="products" id="products" aria-labelledby="collection-title">
+      <h2 id="collection-title">The collection</h2>
+
       <div className="toolbar">
         <div className="chips" role="group" aria-label="Category">
           {categories.map((name) => (
@@ -43,9 +49,10 @@ function ProductList({ products, cart, onAdd }) {
           ))}
         </div>
         <input
+          ref={searchField}
           type="search"
-          placeholder="Search by name"
-          aria-label="Search by name"
+          placeholder="Search"
+          aria-label="Search products"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
         />
@@ -74,7 +81,8 @@ function ProductList({ products, cart, onAdd }) {
           </button>
         </div>
       ) : (
-        <div className="grid">
+        // The class tells the CSS how many cards would be left over in rows of three.
+        <div className={`grid left-over-${visible.length % 3}`}>
           {visible.map((product) => (
             <ProductCard
               key={product.id}
@@ -84,7 +92,7 @@ function ProductList({ products, cart, onAdd }) {
               stock={product.stock}
               description={product.description}
               care={product.care}
-              inCart={Math.min(cart[product.id] ?? 0, product.stock)}
+              inCart={product.inCart}
               onAdd={() => onAdd(product)}
             />
           ))}

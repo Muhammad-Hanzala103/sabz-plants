@@ -17,5 +17,6 @@ const openFromFolder = {
 export default defineConfig({
   base: './',
   plugins: [react(), openFromFolder],
+  test: { environment: 'happy-dom' },
   build: { rollupOptions: { output: { format: 'iife' } } },
 })

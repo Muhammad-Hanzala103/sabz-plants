@@ -1,24 +1,13 @@
-const heroCredit = {
-  author: 'The Urban Botanist Images',
-  url: 'https://www.flickr.com/photos/193653073@N07/51441523787',
-}
-
-// Footer: names the photographers, as the licence of the photos asks.
-function Footer({ products }) {
-  const credits = [heroCredit, ...products.flatMap((product) => product.credit ?? [])]
-
+// Footer: credits the photographers and leads back to the top.
+function Footer() {
   return (
     <footer className="footer">
       <p>
-        Photos:{' '}
-        {credits.map(({ author, url }, index) => (
-          <span key={url}>
-            {index > 0 && ', '}
-            <a href={url}>{author}</a>
-          </span>
-        ))}
-        . Cropped, used under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+        Photos by <a href="https://unsplash.com/@feeypflanzen">feey</a> and{' '}
+        <a href="https://unsplash.com/@matreding">Mathias Reding</a> on{' '}
+        <a href="https://unsplash.com">Unsplash</a>
       </p>
+      <a href="#top">Back to top</a>
     </footer>
   )
 }
