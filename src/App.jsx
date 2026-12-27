@@ -1,12 +1,19 @@
 import ProductCard from './components/ProductCard'
+import products from './data/products'
 
 function App() {
   return (
-    <ProductCard
-      name="Money Plant"
-      price={850}
-      image="https://live.staticflickr.com/4086/4945352148_fbcb18e3c9_b.jpg"
-    />
+    <main>
+      <p>Showing {products.length} products</p>
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          name={product.name}
+          price={product.price}
+          image={product.image}
+        />
+      ))}
+    </main>
   )
 }
 
