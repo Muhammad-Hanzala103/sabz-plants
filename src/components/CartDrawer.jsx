@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
+import products from '../data/products'
 
-// The same picture as on the card of the pot, so the browser has it already.
-const EMPTY_POT =
-  'https://images.unsplash.com/photo-1706612526933-7b0ffd7c27da?auto=format&fit=crop&w=1100&h=1375&q=75'
+// An empty pot stands for an empty cart.
+const emptyPot = products.find((product) => product.category === 'Pots')
 
 // CartDrawer: slides in from the side to change quantities and place the order.
 function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) {
@@ -82,7 +82,7 @@ function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) 
 
         {!order && items.length === 0 && (
           <div className="drawer-empty">
-            <img src={EMPTY_POT} alt="" />
+            {emptyPot && <img src={emptyPot.image} alt="" />}
             <p>Your cart is empty</p>
             <button type="button" className="button button-navy" onClick={close}>
               Keep looking

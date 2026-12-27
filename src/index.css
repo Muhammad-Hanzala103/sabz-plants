@@ -24,7 +24,7 @@
   --muted: #535c70;
   /* Space at the sides. On very wide screens it grows, so the content stays 1416px wide. */
   --gutter: max(clamp(18px, 4.5vw, 72px), (100vw - 1416px) / 2);
-  --bar: 72px;
+  --bar: 4.5rem;
   --radius: 18px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -265,8 +265,8 @@ ul {
   display: grid;
   grid-template-columns: 42% 58%;
   align-items: center;
-  /* Never so tall that the photo has to be cropped at the sides. */
-  height: min(max(100svh - var(--bar), 560px), 880px, 72vw);
+  /* Never so tall that the photo is cropped at the sides, unless the text needs the room. */
+  min-height: min(max(100svh - var(--bar), 560px), 880px, 72vw);
   overflow: hidden;
   background: linear-gradient(#d2c4b7 0%, #d4c7ba 40%, #cdbfb3 72%, #cfc3ba 84%, #d8cec6 100%);
 }
@@ -320,7 +320,7 @@ ul {
   display: grid;
   justify-items: start;
   gap: 26px;
-  padding-left: var(--gutter);
+  padding: 24px 0 24px var(--gutter);
 }
 
 .hero h2 {
@@ -627,7 +627,8 @@ ul {
 
 .finder-results {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* Three in a row, or fewer when large text needs the room */
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 32px 20px;
 }
 
@@ -663,6 +664,7 @@ ul {
 
 .finder-results .button {
   margin-top: auto;
+  white-space: normal;
 }
 
 .finder-results .finder-tip {
@@ -723,8 +725,8 @@ ul {
 }
 
 /* Cart drawer */
-/* The space at the sides of the drawer */
 .drawer {
+  /* The space at the sides */
   --side: 28px;
 
   width: min(460px, 100%);
@@ -774,8 +776,9 @@ body:has(.drawer[open]) {
   margin: auto;
 }
 
+/* Smaller on a phone that is held sideways */
 .drawer-empty img {
-  width: 180px;
+  width: min(180px, 26vh);
   aspect-ratio: 4 / 5;
   margin-bottom: 6px;
   border-radius: var(--radius);
@@ -951,11 +954,12 @@ body:has(.drawer[open]) {
   }
 }
 
-/* Header and cart need two rows. The header row scrolls away, the cart row stays. */
-@media (max-width: 1099.98px) {
+/* Header and cart need two rows. The header row scrolls away, the cart row stays.
+   The widths for the bar are in em, so larger browser text also gets the roomier bar. */
+@media (max-width: 68.74em) {
   :root {
-    --bar: 60px;
-    --header-row: 50px;
+    --bar: 3.75rem;
+    --header-row: 3.125rem;
   }
 
   .topbar {
@@ -968,24 +972,27 @@ body:has(.drawer[open]) {
 
   .header {
     align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    height: var(--header-row);
+    gap: 0 16px;
+    min-height: var(--header-row);
   }
 
   .cart {
+    flex-wrap: wrap;
     justify-content: space-between;
-    height: var(--bar);
+    min-height: var(--bar);
+    padding-block: 6px;
   }
 
   .hero {
-    height: min(100svh - var(--bar) - var(--header-row), 72vw);
-    min-height: 60vw;
+    min-height: max(60vw, min(100svh - var(--bar) - var(--header-row), 72vw));
   }
 }
 
-@media (max-width: 999.98px) {
+@media (max-width: 62.49em) {
   .finder {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero h2 + p {
@@ -1003,6 +1010,12 @@ body:has(.drawer[open]) {
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
     align-items: center;
+    /* The same as in the grid, so the edges stand in line with the cards below. */
+    column-gap: 24px;
+  }
+
+  .card:first-child:nth-last-child(odd) h3 {
+    font-size: 2.1rem;
   }
 }
 
@@ -1036,9 +1049,9 @@ body:has(.drawer[open]) {
 }
 
 /* The numbers of the cart stand below each other */
-@media (max-width: 719.98px) {
+@media (max-width: 44.99em) {
   :root {
-    --bar: 78px;
+    --bar: 4.875rem;
   }
 
   .cart-numbers {
@@ -1087,38 +1100,6 @@ body:has(.drawer[open]) {
     font-size: 0.95rem;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
-
-  .hero-copy {
-    grid-row: 1;
-    gap: 20px;
-    padding: 40px var(--gutter) 0;
-  }
-
-  .hero h2 {
-    font-size: clamp(2.6rem, 12.5vw, 3.6rem);
-  }
-
-  .hero-photo {
-    position: static;
-    width: 100%;
-    max-width: none;
-    height: auto;
-    aspect-ratio: 1 / 1.05;
-    margin-top: -12px;
-  }
-
-  .hero-photo img {
-    mask-image: linear-gradient(transparent, black 16%);
-  }
-
-  .hero-photo::before {
-    display: none;
-  }
-
   .chips {
     gap: 6px;
   }
@@ -1139,7 +1120,7 @@ body:has(.drawer[open]) {
 
   .finder-results li {
     display: grid;
-    grid-template-columns: 112px 1fr;
+    grid-template-columns: 112px minmax(0, 1fr);
     gap: 6px 18px;
   }
 
@@ -1170,6 +1151,41 @@ body:has(.drawer[open]) {
   }
 }
 
+/* Opening scene: photo below the text. 37.49em is 600 pixels at the normal text size. */
+@media (max-width: 37.49em) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-copy {
+    grid-row: 1;
+    gap: 20px;
+    padding: 40px var(--gutter) 0;
+  }
+
+  .hero h2 {
+    font-size: clamp(2.6rem, 12.5vw, 3.6rem);
+  }
+
+  .hero-photo {
+    position: static;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1 / 1.05;
+    margin-top: -12px;
+  }
+
+  .hero-photo img {
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+
+  .hero-photo::before {
+    display: none;
+  }
+}
+
 /* Narrow phones: more room for the lines in the drawer */
 @media (max-width: 399.98px) {
   .drawer {
@@ -1182,15 +1198,15 @@ body:has(.drawer[open]) {
   }
 }
 
-/* Very narrow phones */
-@media (max-width: 359.98px) {
+/* Small phones: a more compact bar */
+@media (max-width: 24.3em) {
   .line {
     grid-template-columns: 60px 1fr auto;
     gap: 10px;
   }
 
   .header {
-    gap: 8px;
+    column-gap: 8px;
     font-size: 0.95rem;
   }
 
