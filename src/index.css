@@ -915,6 +915,19 @@ body:has(.drawer[open]) {
   outline: none;
 }
 
+.drawer-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
 /* Undo message */
 .undo {
   position: fixed;
@@ -938,19 +951,6 @@ body:has(.drawer[open]) {
   from {
     opacity: 0;
     transform: translate(-50%, 20px);
-  }
-}
-
-.drawer-total {
-  display: flex;
-  justify-content: space-between;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
   }
 }
 
@@ -1145,17 +1145,31 @@ body:has(.drawer[open]) {
   .undo {
     right: 18px;
     left: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: space-between;
     transform: none;
     animation: rise 0.35s var(--ease);
+  }
+
+  .undo p {
+    flex: 1;
+  }
+
+  .undo .button {
+    padding-inline: 12px;
   }
 }
 
 /* Opening scene: photo below the text. 37.49em is 600 pixels at the normal text size. */
 @media (max-width: 37.49em) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+  }
+
+  .hero .button {
+    white-space: normal;
   }
 
   .hero-copy {
