@@ -20,37 +20,42 @@ function ProductCard({ name, price, image, stock, description, care, inCart, onA
         {stock >= 1 && stock <= 4 && <p className="stock stock-low">Only {stock} left</p>}
       </div>
 
-      <div className="card-title">
-        <h3>{name}</h3>
-        <p className="price">Rs {price}</p>
-      </div>
-
-      {showDetails && (
-        <div className="details">
-          <p>{description}</p>
-          {care && <p>Water: {care.water.toLowerCase()}</p>}
+      <div className="card-text">
+        <div className="card-title">
+          <h3>{name}</h3>
+          <p className="price">Rs {price}</p>
         </div>
-      )}
 
-      <div className="card-buttons">
-        {stock > 0 && (
+        {showDetails && (
+          <div className="details">
+            <p>{description}</p>
+            {care && <p>Water: {care.water.toLowerCase()}</p>}
+          </div>
+        )}
+
+        {/* The hidden name tells screen reader users which product a button belongs to. */}
+        <div className="card-buttons">
+          {stock > 0 && (
+            <button
+              type="button"
+              className="button button-amber add-button"
+              aria-disabled={allInCart}
+              onClick={onAdd}
+            >
+              {allInCart ? 'All in your cart' : 'Add to cart'}{' '}
+              <span className="hidden-text">{name}</span>
+            </button>
+          )}
           <button
             type="button"
-            className="button button-amber add-button"
-            aria-disabled={allInCart}
-            onClick={onAdd}
+            className="button button-quiet"
+            aria-expanded={showDetails}
+            onClick={() => setShowDetails(!showDetails)}
           >
-            {allInCart ? 'All in your cart' : 'Add to cart'}
+            {showDetails ? 'Hide details' : 'Show details'}{' '}
+            <span className="hidden-text">{name}</span>
           </button>
-        )}
-        <button
-          type="button"
-          className="button button-quiet"
-          aria-expanded={showDetails}
-          onClick={() => setShowDetails(!showDetails)}
-        >
-          {showDetails ? 'Hide details' : 'Show details'}
-        </button>
+        </div>
       </div>
     </article>
   )

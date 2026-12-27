@@ -91,7 +91,8 @@ ul {
 
 .topbar :focus-visible,
 .finder :focus-visible,
-.footer :focus-visible {
+.footer :focus-visible,
+.undo :focus-visible {
   outline-color: white;
 }
 
@@ -279,9 +280,39 @@ ul {
   max-width: 58%;
   height: 100%;
   aspect-ratio: 1.03;
+  animation: settle 1.4s var(--ease);
+}
+
+.hero-photo img {
+  position: relative;
+  height: 100%;
   object-position: 50% 88%;
   mask-image: linear-gradient(to right, transparent, black 11%);
-  animation: settle 1.4s var(--ease);
+}
+
+/* The plants throw a shadow to the left. It goes on where the photo ends. */
+.hero-photo::before {
+  position: absolute;
+  inset: 0 89% 0 -34%;
+  content: '';
+  background: linear-gradient(
+    rgb(50 30 15 / 0%) 15%,
+    rgb(50 30 15 / 8%) 32%,
+    rgb(50 30 15 / 14%) 44%,
+    rgb(50 30 15 / 32%) 56%,
+    rgb(50 30 15 / 40%) 65%,
+    rgb(50 30 15 / 52%) 80%,
+    rgb(50 30 15 / 12%) 87%,
+    rgb(50 30 15 / 5%) 100%
+  );
+  mask-image: linear-gradient(
+    to left,
+    black 20%,
+    rgb(0 0 0 / 55%) 40%,
+    rgb(0 0 0 / 20%) 65%,
+    rgb(0 0 0 / 5%) 85%,
+    transparent
+  );
 }
 
 .hero-copy {
@@ -325,7 +356,7 @@ ul {
 }
 
 @media (min-width: 1560px) {
-  .hero-photo {
+  .hero-photo img {
     mask-image: linear-gradient(to right, transparent, black 11%, black 90%, transparent);
   }
 }
@@ -421,8 +452,14 @@ ul {
 
   display: grid;
   grid-column: span 2;
-  gap: 12px;
+  align-content: start;
+  gap: 18px clamp(24px, 5vw, 72px);
   animation: rise 0.5s var(--ease);
+}
+
+.card-text {
+  display: grid;
+  gap: 12px;
 }
 
 @media (min-width: 1000px) {
@@ -469,7 +506,6 @@ ul {
   align-items: baseline;
   justify-content: space-between;
   gap: 2px 16px;
-  margin-top: 6px;
 }
 
 .card h3 {
@@ -515,7 +551,12 @@ ul {
 }
 
 .add-button {
-  flex: 1;
+  flex: 9 1 auto;
+}
+
+/* Takes little room beside the amber button, but fills the row when it stands below it. */
+.add-button + .button {
+  flex: 1 1 auto;
 }
 
 @keyframes rise {
@@ -682,7 +723,10 @@ ul {
 }
 
 /* Cart drawer */
+/* The space at the sides of the drawer */
 .drawer {
+  --side: 28px;
+
   width: min(460px, 100%);
   max-width: none;
   height: 100dvh;
@@ -710,7 +754,7 @@ body:has(.drawer[open]) {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 24px 28px;
+  padding: 24px var(--side);
 }
 
 .drawer-top {
@@ -730,12 +774,19 @@ body:has(.drawer[open]) {
   margin: auto;
 }
 
+.drawer-empty img {
+  width: 180px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+}
+
 /* Only the list scrolls; title, total and button stay in sight. */
 .lines {
   flex: 1;
   min-height: 0;
-  margin: 14px -28px 0;
-  padding: 0 28px;
+  margin: 14px calc(-1 * var(--side)) 0;
+  padding: 0 var(--side);
   overflow-y: auto;
 }
 
@@ -763,6 +814,10 @@ body:has(.drawer[open]) {
 .line-name,
 .line-total {
   font-weight: 700;
+}
+
+.line-total {
+  white-space: nowrap;
 }
 
 .line-end {
@@ -823,8 +878,8 @@ body:has(.drawer[open]) {
 .drawer-bottom {
   display: grid;
   gap: 16px;
-  margin: 0 -28px;
-  padding: 20px 28px 0;
+  margin: 0 calc(-1 * var(--side));
+  padding: 20px var(--side) 0;
   border-top: 1px solid var(--line);
 }
 
@@ -938,16 +993,16 @@ body:has(.drawer[open]) {
   }
 }
 
-/* Tablet: two in a row, a card that would be left over takes a full row */
+/* Tablet: two in a row. With an odd number the first card takes a full row, text beside photo */
 @media (min-width: 600px) and (max-width: 999.98px) {
   .card {
     grid-column: span 3;
   }
 
   .card:first-child:nth-last-child(odd) {
-    --photo-shape: 4 / 3;
-
     grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
   }
 }
 
@@ -964,7 +1019,7 @@ body:has(.drawer[open]) {
     flex-wrap: nowrap;
     grid-column: 1 / -1;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 4px var(--gutter);
+    padding: 7px var(--gutter);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -1000,20 +1055,7 @@ body:has(.drawer[open]) {
 
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr auto auto 1fr;
-    column-gap: clamp(24px, 5vw, 72px);
-  }
-
-  .grid .card:only-child .card-photo {
-    grid-row: 1 / -1;
-  }
-
-  .grid .card:only-child > :not(.card-photo) {
-    grid-column: 2;
-  }
-
-  .grid .card:only-child .card-title {
-    align-self: end;
+    align-items: center;
   }
 }
 
@@ -1024,9 +1066,7 @@ body:has(.drawer[open]) {
     gap: 44px;
   }
 
-  .card:nth-child(n) {
-    --photo-shape: 4 / 5;
-
+  .card {
     grid-column: auto;
   }
 
@@ -1069,7 +1109,14 @@ body:has(.drawer[open]) {
     height: auto;
     aspect-ratio: 1 / 1.05;
     margin-top: -12px;
+  }
+
+  .hero-photo img {
     mask-image: linear-gradient(transparent, black 16%);
+  }
+
+  .hero-photo::before {
+    display: none;
   }
 
   .chips {
@@ -1123,8 +1170,25 @@ body:has(.drawer[open]) {
   }
 }
 
+/* Narrow phones: more room for the lines in the drawer */
+@media (max-width: 399.98px) {
+  .drawer {
+    --side: 18px;
+  }
+
+  .line {
+    grid-template-columns: 72px 1fr auto;
+    gap: 12px;
+  }
+}
+
 /* Very narrow phones */
 @media (max-width: 359.98px) {
+  .line {
+    grid-template-columns: 60px 1fr auto;
+    gap: 10px;
+  }
+
   .header {
     gap: 8px;
     font-size: 0.95rem;

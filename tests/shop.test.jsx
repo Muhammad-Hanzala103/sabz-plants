@@ -8,7 +8,7 @@ import { loadCart } from '../src/cartStorage'
 const names = () =>
   screen.getAllByRole('article').map((card) => within(card).getByRole('heading').textContent)
 const card = (name) =>
-  screen.getAllByRole('article').find((element) => within(element).queryByText(name))
+  screen.getAllByRole('article').find((element) => within(element).queryByRole('heading', { name }))
 
 beforeEach(() => localStorage.clear())
 afterEach(cleanup)
@@ -31,16 +31,16 @@ test('nobody can add more than the stock', async () => {
   const user = userEvent.setup()
   render(<App />)
   const snake = within(card('Snake Plant'))
-  for (let i = 0; i < 3; i++) await user.click(snake.getByRole('button', { name: 'Add to cart' }))
-  expect(snake.getByRole('button', { name: 'All in your cart' })).toBeTruthy()
-  await user.click(snake.getByRole('button', { name: 'All in your cart' }))
+  for (let i = 0; i < 3; i++) await user.click(snake.getByRole('button', { name: 'Add to cart Snake Plant' }))
+  expect(snake.getByRole('button', { name: 'All in your cart Snake Plant' })).toBeTruthy()
+  await user.click(snake.getByRole('button', { name: 'All in your cart Snake Plant' }))
   expect(screen.getByText('Cart: 3 items')).toBeTruthy()
 })
 
 test('the drawer changes quantities and removes products', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(within(card('Money Plant')).getByRole('button', { name: 'Add to cart' }))
+  await user.click(within(card('Money Plant')).getByRole('button', { name: 'Add to cart Money Plant' }))
   await user.click(screen.getByRole('button', { name: 'View cart' }))
   await user.click(screen.getByRole('button', { name: 'One Money Plant more' }))
   expect(screen.getByText('Cart: 2 items')).toBeTruthy()
@@ -58,7 +58,7 @@ test('search also finds categories and descriptions', async () => {
 test('a cleared cart can be brought back', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(within(card('Aloe Vera')).getByRole('button', { name: 'Add to cart' }))
+  await user.click(within(card('Aloe Vera')).getByRole('button', { name: 'Add to cart Aloe Vera' }))
   await user.click(screen.getByRole('button', { name: 'Clear cart' }))
   expect(screen.getByText('Cart: 0 items')).toBeTruthy()
   await user.click(screen.getByRole('button', { name: 'Undo' }))
@@ -70,7 +70,7 @@ test('a cleared cart can be brought back', async () => {
 test('placing the order shows a receipt and empties the cart', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(within(card('Money Plant')).getByRole('button', { name: 'Add to cart' }))
+  await user.click(within(card('Money Plant')).getByRole('button', { name: 'Add to cart Money Plant' }))
   await user.click(screen.getByRole('button', { name: 'View cart' }))
   await user.click(screen.getByRole('button', { name: 'Place order' }))
   expect(screen.getByRole('heading', { name: 'Thank you!' })).toBeTruthy()
@@ -91,7 +91,7 @@ test('the plant finder suggests plants for the chosen light and adds them', asyn
 test('the cart survives a reload, and broken saved data is ignored', async () => {
   const user = userEvent.setup()
   render(<App />)
-  await user.click(within(card('Aloe Vera')).getByRole('button', { name: 'Add to cart' }))
+  await user.click(within(card('Aloe Vera')).getByRole('button', { name: 'Add to cart Aloe Vera' }))
   cleanup()
   render(<App />)
   expect(screen.getByText('Cart: 1 items')).toBeTruthy()

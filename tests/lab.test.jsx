@@ -9,8 +9,8 @@ import products from '../src/data/products'
 
 const read = (path) => readFileSync(`src/${path}`, 'utf8').replaceAll('\r\n', '\n')
 const cards = () => screen.getAllByRole('article')
-const card = (name) => cards().find((element) => within(element).queryByText(name))
-const button = (name, label) => within(card(name)).getByRole('button', { name: label })
+const card = (name) => cards().find((element) => within(element).queryByRole('heading', { name }))
+const button = (name, label) => within(card(name)).getByRole('button', { name: `${label} ${name}` })
 const cart = () => screen.getByRole('region', { name: 'Cart' })
 
 beforeEach(() => localStorage.clear())
@@ -19,7 +19,7 @@ afterEach(cleanup)
 describe('Task 1: product card', () => {
   test('shows the name, image and price it gets as props', () => {
     render(<ProductCard name="Fern" price={850} image="fern.jpg" stock={9} />)
-    expect(screen.getByText('Fern')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Fern' })).toBeTruthy()
     expect(screen.getByText('Rs 850')).toBeTruthy()
     expect(screen.getByRole('img').getAttribute('src')).toBe('fern.jpg')
   })
@@ -98,7 +98,7 @@ describe('Task 5: showing and hiding', () => {
   test('stock 0 shows Out of Stock and no add button', () => {
     render(<App />)
     expect(within(card('Ceramic Pot')).getByText('Out of Stock')).toBeTruthy()
-    expect(within(card('Ceramic Pot')).queryByRole('button', { name: 'Add to cart' })).toBeNull()
+    expect(within(card('Ceramic Pot')).queryByRole('button', { name: /Add to cart/ })).toBeNull()
   })
 
   test.each([
@@ -118,7 +118,7 @@ describe('Task 5: showing and hiding', () => {
     await user.click(button('Snake Plant', 'Show details'))
     expect(screen.getByText(snake.description)).toBeTruthy()
     expect(screen.queryByText(money.description)).toBeNull()
-    expect(screen.getAllByRole('button', { name: 'Hide details' })).toHaveLength(1)
+    expect(screen.getAllByRole('button', { name: /Hide details/ })).toHaveLength(1)
     await user.click(button('Snake Plant', 'Hide details'))
     expect(screen.queryByText(snake.description)).toBeNull()
   })

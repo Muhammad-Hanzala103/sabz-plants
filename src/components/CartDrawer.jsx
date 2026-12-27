@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react'
 
+// The same picture as on the card of the pot, so the browser has it already.
+const EMPTY_POT =
+  'https://images.unsplash.com/photo-1706612526933-7b0ffd7c27da?auto=format&fit=crop&w=1100&h=1375&q=75'
+
 // CartDrawer: slides in from the side to change quantities and place the order.
 function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) {
   const title = useRef(null)
@@ -78,6 +82,7 @@ function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) 
 
         {!order && items.length === 0 && (
           <div className="drawer-empty">
+            <img src={EMPTY_POT} alt="" />
             <p>Your cart is empty</p>
             <button type="button" className="button button-navy" onClick={close}>
               Keep looking
@@ -102,7 +107,7 @@ function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) 
                       >
                         −
                       </button>
-                      <span>{item.inCart}</span>
+                      <span aria-live="polite">{item.inCart}</span>
                       <button
                         type="button"
                         aria-label={`One ${item.name} more`}
@@ -128,7 +133,7 @@ function CartDrawer({ ref, items, total, onChangeQuantity, onRemove, onOrder }) 
               ))}
             </ul>
             <div className="drawer-bottom">
-              <p className="drawer-total">
+              <p className="drawer-total" aria-live="polite" aria-atomic="true">
                 <span>Total</span>
                 <span>Rs {total}</span>
               </p>
