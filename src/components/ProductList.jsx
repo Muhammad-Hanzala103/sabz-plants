@@ -12,6 +12,8 @@ function ProductList({ products, onAdd }) {
             name={product.name}
             price={product.price}
             image={product.image}
+            stock={product.stock}
+            description={product.description}
             onAdd={() => onAdd(product)}
           />
         ))}
